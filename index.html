@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Love Anniversary 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family:"Segoe UI", sans-serif;
+  background: radial-gradient(circle at center, #ff758c 0%, #ff7eb3 50%, #ffc3a0 100%);
+  overflow-x:hidden;
+}
+
+/* Sections */
+.section {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 20px;
+}
+.hidden { display:none; }
+
+/* Hearts & floating text */
+.bubble {
+  position:absolute;
+  font-size:24px;
+  color:white;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  from { transform:translateY(100%); opacity:0; }
+  30% { opacity:1; }
+  to { transform:translateY(-50px); opacity:0; }
+}
+
+/* Titles */
+.welcome-text, .memory-title {
+  font-size:2rem;
+  color:white;
+  text-align:center;
+  margin-bottom:20px;
+}
+
+/* Messages */
+.welcome-msg, .memory-text {
+  font-size:1rem;
+  color:white;
+  max-width:600px;
+  text-align:center;
+  line-height:1.5;
+}
+
+/* Buttons */
+.start-btn {
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+.start-btn:hover { background:#e63956; }
+
+/* Cursor bubbles */
+#cursorBubbles { position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; }
+.cursor-bubble { position:absolute; font-size:24px; color:#ff4d6d; }
+</style>
+</head>
+<body>
+
+<div id="cursorBubbles"></div>
+
+<!-- Opening -->
+<div class="section" id="opening">
+  <h1 class="welcome-text">💖 Happy 1st Anniversary 💖</h1>
+  <p class="welcome-msg">
+    From <b>JSSSURYA</b> to <b>JSSPRIYA</b><br>
+    On this day, our love completes one beautiful year.<br>
+    Every heartbeat of mine belongs only to you forever 💕
+  </p>
+  <button class="start-btn" onclick="nextSlide('opening','slide2')">Open My Heart ➝</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="section hidden" id="slide2">
+  <h2 class="memory-title">🌸 How We Met 🌸</h2>
+  <p class="memory-text">
+    I met JSSPRIYA in Free Fire back in May. 💖 <br><br>
+    I requested her many times heheh 😄, and we finally started talking.  
+    When I asked where she came from, she said “Earth” 🌎… then suddenly went!  
+    I “revenged” her 😏 and that became one of my happiest moments. <br><br>
+    She came into my life when I was nothing, and after she arrived, my life started twinkling like stars ✨.  
+    A magical light seemed to come from her hand to help me. <br><br>
+    Our whole night was filled with games, laughter from night till morning, and thrilling moments.  
+    Finally, I got her number (my clever plan worked hehe 😜), and she completely trusted me and gave me her everything. 💕
+  </p>
+  <button class="start-btn" onclick="nextSlide('slide2','slide3')">Next Memory ➝</button>
+</div>
+
+<script>
+function nextSlide(currentId, nextId){
+  document.getElementById(currentId).classList.add('hidden');
+  document.getElementById(nextId).classList.remove('hidden');
+}
+
+// Cursor-follow hearts
+function createCursorHeart(x,y){
+  const bubble = document.createElement('div');
+  bubble.classList.add('cursor-bubble');
+  const emojis = ['❤','💖','💕','💘','💞'];
+  bubble.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+  bubble.style.left = x+'px';
+  bubble.style.top = y+'px';
+  document.getElementById('cursorBubbles').appendChild(bubble);
+  setTimeout(()=>{ bubble.remove(); },800);
+}
+
+document.addEventListener('mousemove',e=>createCursorHeart(e.clientX,e.clientY));
+document.addEventListener('touchmove',e=>{
+  const touch = e.touches[0];
+  createCursorHeart(touch.clientX,touch.clientY);
+});
+</script>
+</body>
+</html>
